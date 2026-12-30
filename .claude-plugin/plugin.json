@@ -1,0 +1,18 @@
+{
+  "name": "deeptrip-plugin",
+  "version": "0.1.0",
+  "description": "从 AI 助手查询同程旅行的机票、酒店、火车票与景点门票，支持同程官方预订链接。",
+  "homepage": "https://www.ly.com/",
+  "keywords": [
+    "travel",
+    "flights",
+    "hotels",
+    "trains",
+    "tickets",
+    "mcp"
+  ],
+  "repository": "https://github.com/TongchengOpenSource/deeptrip-plugin",
+  "author": {
+    "name": "TongchengOpenSource"
+  }
+}

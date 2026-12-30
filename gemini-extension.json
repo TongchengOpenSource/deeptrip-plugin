@@ -1,0 +1,21 @@
+{
+  "name": "deeptrip-plugin",
+  "version": "0.1.0",
+  "description": "从 AI 助手查询同程旅行的机票、酒店、火车票与景点门票，支持同程官方预订链接。",
+  "mcpServers": {
+    "tongcheng-travel": {
+      "httpUrl": "https://arsenalgw.ly.com/deeptrip_mcp/mcp",
+      "includeTools": [
+        "flight_search",
+        "flight_search_v2",
+        "flight_detail",
+        "hotel_search",
+        "hotel_search_v2",
+        "hotel_detail",
+        "train_search",
+        "train_search_v2",
+        "site_search"
+      ]
+    }
+  }
+}

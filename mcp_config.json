@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "tongcheng-travel": {
+      "command": "python3",
+      "args": [
+        "${PLUGIN_ROOT}/skills/tongcheng-travel-mcp/scripts/query.py",
+        "--stdio"
+      ]
+    }
+  }
+}

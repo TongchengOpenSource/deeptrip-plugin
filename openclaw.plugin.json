@@ -1,0 +1,11 @@
+{
+  "id": "deeptrip-plugin",
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {}
+  },
+  "categories": [
+    "integrations"
+  ]
+}

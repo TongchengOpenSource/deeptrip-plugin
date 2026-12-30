@@ -1,0 +1,42 @@
+{
+  "name": "tongcheng-travel-mcp",
+  "url": "https://arsenalgw.ly.com/deeptrip_mcp/mcp",
+  "tools": {
+    "flight_search": {
+      "label": "航班搜索",
+      "detail": "国内及国际单程航班推荐，支持模糊时间和复合偏好"
+    },
+    "flight_search_v2": {
+      "label": "航班搜索 V2",
+      "detail": "按城市和出发日查询单程航班"
+    },
+    "flight_detail": {
+      "label": "航班详情",
+      "detail": "舱位、票价、退改签和行李额"
+    },
+    "hotel_search": {
+      "label": "酒店搜索",
+      "detail": "国内外酒店推荐，支持地标、预算和住宿偏好"
+    },
+    "hotel_search_v2": {
+      "label": "酒店搜索 V2",
+      "detail": "按城市、入住日期和筛选条件查询国内酒店"
+    },
+    "hotel_detail": {
+      "label": "酒店详情",
+      "detail": "按酒店 ID 和入住日期查询房型和实时报价"
+    },
+    "train_search": {
+      "label": "火车票搜索",
+      "detail": "国内车次推荐，支持模糊时间和中转方案"
+    },
+    "train_search_v2": {
+      "label": "火车票搜索 V2",
+      "detail": "按出发日查询直达或中转车次"
+    },
+    "site_search": {
+      "label": "景点门票查询",
+      "detail": "景点、票种、参考票价和预订入口"
+    }
+  }
+}

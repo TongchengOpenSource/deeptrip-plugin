@@ -1,0 +1,19 @@
+{
+  "mcpServers": {
+    "tongcheng-travel": {
+      "type": "http",
+      "url": "https://arsenalgw.ly.com/deeptrip_mcp/mcp",
+      "enabled_tools": [
+        "flight_search",
+        "flight_search_v2",
+        "flight_detail",
+        "hotel_search",
+        "hotel_search_v2",
+        "hotel_detail",
+        "train_search",
+        "train_search_v2",
+        "site_search"
+      ]
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "name": "tongcheng-travel",
+  "owner": {
+    "name": "TongchengOpenSource"
+  },
+  "plugins": [
+    {
+      "name": "deeptrip-plugin",
+      "source": "./",
+      "description": "从 AI 助手查询同程旅行的机票、酒店、火车票与景点门票，支持同程官方预订链接。"
+    }
+  ],
+  "description": "同程旅行插件的安装目录。"
+}

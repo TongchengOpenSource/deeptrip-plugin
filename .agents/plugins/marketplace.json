@@ -1,0 +1,15 @@
+{
+  "name": "tongcheng-travel",
+  "interface": {
+    "displayName": "同程旅行"
+  },
+  "plugins": [
+    {
+      "name": "deeptrip-plugin",
+      "source": {
+        "source": "local",
+        "path": "./"
+      }
+    }
+  ]
+}
