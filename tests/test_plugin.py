@@ -3,10 +3,12 @@
 import importlib.util
 import json
 from pathlib import Path
+import re
 import subprocess
 import sys
 import unittest
 from unittest.mock import patch
+from xml.etree import ElementTree
 
 ROOT = Path(__file__).resolve().parents[1]
 SKILL = ROOT / "skills/tongcheng-travel-mcp"
@@ -53,6 +55,33 @@ class PluginTest(unittest.TestCase):
                 self.assertIn(name, text)
             for name in EXCLUDED:
                 self.assertNotIn(name, text)
+
+    def test_install_guide(self):
+        readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        self.assertIn(MANIFEST["url"], readme)
+        headings = re.findall(r"^#{1,3} (.+)$", readme, re.MULTILINE)
+        anchors = {name.lower().replace(" ", "-") for name in headings}
+        for link in re.findall(r'\]\(([^)]+)\)', readme):
+            if link.startswith("#"):
+                self.assertIn(link[1:], anchors)
+            elif not link.startswith("https://"):
+                self.assertTrue((ROOT / link).exists(), link)
+        icons = re.findall(r'<img src="(assets/platforms/[^"]+\.svg)"', readme)
+        self.assertEqual(len(set(icons)), 10)
+        for path in icons:
+            self.assertEqual(ElementTree.parse(ROOT / path).getroot().tag, "{http://www.w3.org/2000/svg}svg")
+        repository = "TongchengOpenSource/deeptrip-plugin"
+        for prefix in ("codex plugin marketplace add ", "claude plugin marketplace add ",
+                       "openclaw plugins install deeptrip-plugin --marketplace ", "hermes plugins install ",
+                       "gemini extensions install https://github.com/", "agy plugin install https://github.com/"):
+            self.assertIn(prefix + repository, readme)
+
+    def test_plugin_icons(self):
+        codex = json.loads((ROOT / ".codex-plugin/plugin.json").read_bytes())["interface"]
+        antigravity = json.loads((ROOT / ".antigravity-plugin/plugin.json").read_bytes())
+        for path in (codex["logo"], codex["composerIcon"], antigravity["logo"]):
+            self.assertEqual(ROOT / path, ROOT / "assets/icon.png")
+        self.assertTrue((ROOT / "assets/icon.png").read_bytes().startswith(b"\x89PNG\r\n\x1a\n"))
 
     @patch.object(query, "rpc")
     def test_discovery_preserves_schema_and_filters_new_tools(self, rpc):

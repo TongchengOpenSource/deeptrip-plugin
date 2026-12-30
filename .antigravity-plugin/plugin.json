@@ -13,5 +13,7 @@
     "mcp"
   ],
   "displayName": "同程旅行",
-  "repository": "https://github.com/TongchengOpenSource/deeptrip-plugin"
+  "repository": "https://github.com/TongchengOpenSource/deeptrip-plugin",
+  "license": "Apache-2.0",
+  "logo": "assets/icon.png"
 }

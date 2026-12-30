@@ -16,6 +16,9 @@
   "mcpServers": "./.codex-plugin/mcp.json",
   "interface": {
     "displayName": "同程旅行",
-    "shortDescription": "查询机票、酒店、火车票和景点门票"
+    "shortDescription": "查询机票、酒店、火车票和景点门票",
+    "brandColor": "#632DDE",
+    "logo": "./assets/icon.png",
+    "composerIcon": "./assets/icon.png"
   }
 }

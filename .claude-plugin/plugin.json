@@ -14,5 +14,6 @@
   "repository": "https://github.com/TongchengOpenSource/deeptrip-plugin",
   "author": {
     "name": "TongchengOpenSource"
-  }
+  },
+  "license": "Apache-2.0"
 }

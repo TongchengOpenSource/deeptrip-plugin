@@ -11,5 +11,10 @@
     "trains",
     "tickets",
     "mcp"
-  ]
+  ],
+  "author": {
+    "name": "TongchengOpenSource"
+  },
+  "repository": "https://github.com/TongchengOpenSource/deeptrip-plugin",
+  "license": "Apache-2.0"
 }

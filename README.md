@@ -1,14 +1,42 @@
+<div align="center">
+  <img src="assets/icon.png" width="84" height="84" alt="同程旅行飞艇">
+
 # 同程旅行 DeepTrip 插件
 
-在 Codex、Claude Code 等 AI 助手中搜索机票、酒店、火车票和景点门票。可从搜索结果继续查询航班舱位和酒店房型，并打开同程链接查看最新价格和预订条件。
+在常用的 AI 助手里查机票、酒店、火车票和景点门票，获取同程官方预订链接。
 
-[安装到 Codex](#codex) · [安装到 Claude Code](#claude-code) · [独立使用 Skill](#独立使用-skill) · [工具参数示例](skills/tongcheng-travel-mcp/references/queries.md)
+**9 个查询工具 · 无需 API Key · 支持中文出行需求**
 
-插件使用同程旅行线上 MCP 服务，无需 API Key。查询条件会发送至同程旅行，请勿提供身份证号、联系方式、密码或支付信息。插件只提供查询，预订和支付需在同程页面完成。
+[接入官网](https://arsenalgw.ly.com/deeptrip_mcp/) · [选择平台](#选择平台) · [工具清单](#9-个工具) · [参数示例](skills/tongcheng-travel-mcp/references/queries.md) · [安全说明](SECURITY.md)
 
-## 安装
+</div>
 
-建议先确认本机可运行 `python3 --version`（Python 3.9 或更高版本，无需安装第三方库）。插件的通用 MCP 入口及 Claude Code 使用 Python 在本地筛选工具。
+## 选择平台
+
+点击平台名称查看命令或连接步骤。安装插件和直接连接 MCP 任选一种即可。
+
+| 平台 | 接入方式 | 使用条件 |
+| --- | --- | --- |
+| <img src="assets/platforms/codex.svg" width="23" alt=""> [Codex](#codex) | 插件市场 | Codex CLI |
+| <img src="assets/platforms/claude-code.svg" width="23" alt=""> [Claude Code](#claude-code) | 插件市场 | Claude Code、Python 3.9+ |
+| <img src="assets/platforms/openclaw.svg" width="23" alt=""> [OpenClaw](#openclaw) | GitHub marketplace | OpenClaw、Python 3.9+ |
+| <img src="assets/platforms/hermes.svg" width="23" alt=""> [Hermes Agent](#hermes-agent) | GitHub 仓库 | Hermes Agent、Python 3.9+ |
+| <img src="assets/platforms/gemini.svg" width="23" alt=""> [Gemini CLI](#gemini-cli) | 扩展 | Gemini CLI |
+| <img src="assets/platforms/antigravity.svg" width="23" alt=""> [Antigravity](#antigravity) | 插件 | Antigravity CLI、Python 3.9+ |
+| <img src="assets/platforms/claude.svg" width="23" alt=""> [Claude](#claude) | 自定义连接器 | 网页版或桌面版已开放连接器 |
+| <img src="assets/platforms/grok.svg" width="23" alt=""> [Grok](#grok) | 自定义连接器 | 账号可添加自定义连接器 |
+| <img src="assets/platforms/muse.svg" width="23" alt=""> [Muse](#muse) | 对话口令 | 账号可创建自定义连接器 |
+| <img src="assets/platforms/other.svg" width="23" alt=""> [其他 MCP 客户端](#其他-mcp-客户端) | 远程地址或本地命令 | 支持 Streamable HTTP 或 stdio |
+
+安装插件后，试着问一句。
+
+> 用同程旅行查苏州拙政园的门票，给我预订链接。
+
+插件只提供查询。查询条件会发送至同程旅行，请勿提供身份证号、联系方式、密码或支付信息。预订和支付需在同程页面完成。
+
+## 安装插件
+
+以下命令在终端中执行。使用本地脚本的平台需要能运行 `python3 --version`，脚本只依赖 Python 标准库。安装后请新建会话加载插件。
 
 ### Codex
 
@@ -17,7 +45,11 @@ codex plugin marketplace add TongchengOpenSource/deeptrip-plugin
 codex plugin add deeptrip-plugin@tongcheng-travel
 ```
 
-重新打开会话，在技能选择器中选择 `tongcheng-travel-mcp`，试着说「查下周五上海直飞北京的航班，列出最便宜的三班」。
+在技能选择器中选择 `tongcheng-travel-mcp`。如仅需连接远程 MCP，可单独运行以下命令。
+
+```bash
+codex mcp add tongcheng-travel --url https://arsenalgw.ly.com/deeptrip_mcp/mcp
+```
 
 ### Claude Code
 
@@ -26,22 +58,80 @@ claude plugin marketplace add TongchengOpenSource/deeptrip-plugin
 claude plugin install deeptrip-plugin@tongcheng-travel
 ```
 
-在新会话中使用 `/deeptrip-plugin:tongcheng-travel-mcp`，例如「找杭州西湖附近适合带孩子住的酒店，每晚不超过 600 元」。
-
-### 独立使用 Skill
+使用 `/deeptrip-plugin:tongcheng-travel-mcp` 调用技能。如仅需连接远程 MCP，可单独运行以下命令。
 
 ```bash
-git clone https://github.com/TongchengOpenSource/deeptrip-plugin.git
-cd deeptrip-plugin
-python3 skills/tongcheng-travel-mcp/scripts/query.py --list
-python3 skills/tongcheng-travel-mcp/scripts/query.py --tool site_search --args '{"keyword":"拙政园","cityInfo":{"cityName":"苏州"}}'
+claude mcp add --transport http --scope user tongcheng-travel https://arsenalgw.ly.com/deeptrip_mcp/mcp
 ```
 
-将完整的 [tongcheng-travel-mcp 目录](skills/tongcheng-travel-mcp/) 放入助手的技能目录，例如 `~/.agents/skills/` 或 `~/.claude/skills/`。保留其中的脚本、配置和参考文档。已安装本插件时无需重复安装 Skill。
+### OpenClaw
 
-### 其他客户端
+首次安装请先确认信任同程官方仓库。下方命令中的 `--force` 会确认来自 GitHub 的安装来源，也可能覆盖已有安装。已有同名插件时请先检查来源和本地改动。
 
-Gemini CLI、Antigravity 和 Agent Plugins 的配置随仓库提供。支持本地 MCP 的客户端也可以使用下方配置，将示例路径换成克隆目录中的绝对路径。
+```bash
+openclaw plugins install deeptrip-plugin --marketplace TongchengOpenSource/deeptrip-plugin --accept-capabilities --force
+openclaw plugins enable deeptrip-plugin
+```
+
+重启 Gateway，执行 `openclaw plugins inspect deeptrip-plugin --runtime --json` 检查加载状态。请保留 `--marketplace` 参数，直接使用 `git:` 安装会提示缺少 `package.json`。
+
+### Hermes Agent
+
+```bash
+hermes plugins install TongchengOpenSource/deeptrip-plugin --enable
+```
+
+此命令直接从官方 GitHub 仓库安装。运行 `hermes plugins info deeptrip-plugin`，确认状态为 `enabled`。
+
+### Gemini CLI
+
+```bash
+gemini extensions install https://github.com/TongchengOpenSource/deeptrip-plugin
+```
+
+核对来源和权限并确认。运行 `gemini mcp list`，确认 `tongcheng-travel` 显示为已连接。
+
+### Antigravity
+
+```bash
+agy plugin install https://github.com/TongchengOpenSource/deeptrip-plugin
+```
+
+运行 `agy plugin list`，确认插件已启用，包含 1 个技能和 1 个 MCP 服务。
+
+## 连接远程 MCP
+
+支持 Streamable HTTP 的客户端可直接使用以下地址。无需安装插件、运行本地脚本或填写令牌。直连会发现服务端公开的完整工具列表，不受插件的 9 个工具限制。以下连接器的可用性取决于地区、账号和管理员权限。
+
+```text
+https://arsenalgw.ly.com/deeptrip_mcp/mcp
+```
+
+### Claude
+
+1. 在 Claude 网页版或桌面版打开「设置 → 连接器 → 添加自定义连接器」。
+2. 名称填「同程旅行」，粘贴上方地址，OAuth 字段留空并保存。
+3. 在对话工具菜单里启用同程旅行。团队账号可能需要管理员先添加连接器。
+
+### Grok
+
+1. 在 [Grok 连接器](https://grok.com/connectors) 打开「New Connector → Custom」。在 Grok Bot 中可从「Connect apps」选择添加自定义连接器。
+2. 名称填「同程旅行」，粘贴上方地址，选择无需认证并保存。
+3. 确认已连接后，在新对话中查询。
+
+### Muse
+
+将下面的口令粘贴到 Muse 对话中，按提示确认连接。
+
+```text
+请创建一个名为「同程旅行」的自定义连接器，使用 Streamable HTTP 连接 https://arsenalgw.ly.com/deeptrip_mcp/mcp ，无需认证。连接后请帮我查苏州拙政园的门票。
+```
+
+### 其他 MCP 客户端
+
+选择「添加 MCP 服务器」，名称填 `tongcheng-travel`，传输方式选 `Streamable HTTP`，使用上方地址，无需认证。
+
+如果客户端支持本地 stdio 且只需插件的 9 个工具，先按下节克隆仓库，然后将示例中的路径改为脚本的绝对路径。
 
 ```json
 {
@@ -53,6 +143,17 @@ Gemini CLI、Antigravity 和 Agent Plugins 的配置随仓库提供。支持本�
   }
 }
 ```
+
+## 独立使用 Skill
+
+```bash
+git clone https://github.com/TongchengOpenSource/deeptrip-plugin.git
+cd deeptrip-plugin
+python3 skills/tongcheng-travel-mcp/scripts/query.py --list
+python3 skills/tongcheng-travel-mcp/scripts/query.py --tool site_search --args '{"keyword":"拙政园","cityInfo":{"cityName":"苏州"}}'
+```
+
+将完整的 [tongcheng-travel-mcp 目录](skills/tongcheng-travel-mcp/) 放入助手的技能目录，例如 `~/.agents/skills/` 或 `~/.claude/skills/`。保留其中的脚本、配置和参考文档。已安装本插件时无需重复安装 Skill。
 
 ## 9 个工具
 
@@ -75,3 +176,7 @@ Gemini CLI、Antigravity 和 Agent Plugins 的配置随仓库提供。支持本�
 `--list` 只展示当前服务已注册且插件支持的工具。若出现限流，请按响应中的时间等待。若查询失败，检查网络、出发日期及工具参数，详情查询应使用同次搜索返回的标识。
 
 开发者可运行 `python3 -m unittest discover -s tests -v`，离线检查工具范围、客户端配置和调用行为。
+
+## 许可与图标
+
+插件代码采用 [Apache-2.0](LICENSE)。平台图标来自 [Lobe Icons](https://github.com/lobehub/lobe-icons)（[MIT 许可](assets/platforms/LICENSE.txt)）。各品牌名称和标识归相应权利人所有，代码许可不授予商标使用权。
